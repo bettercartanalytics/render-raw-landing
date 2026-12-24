@@ -61,6 +61,7 @@ async function main() {
   run('/app/node_modules/.bin/tsc', ['-p', '/tmp/src/crawler/tsconfig.debug.json']);
   if (!fs.existsSync('/tmp/src/crawler/dist-crawler-debug/debug/worker-debug.js')) throw new Error('worker-debug.js not built');
   fs.cpSync('/tmp/src/crawler/dist-crawler-debug', '/app/dist-crawler-debug', { recursive: true });
+  fs.mkdirSync('/app/dist-crawler-debug/src/runners/vendor', { recursive: true });
   fs.copyFileSync('/tmp/src/crawler/src/runners/vendor/memoryExtract.js', '/app/dist-crawler-debug/src/runners/vendor/memoryExtract.js');
   fs.cpSync('/tmp/src/crawler/configs', '/app/config', { recursive: true });
   fs.copyFileSync('/tmp/src/crawler/docker/tls-sidecar.py', '/app/tls-sidecar.py');
