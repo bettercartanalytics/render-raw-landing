@@ -57,6 +57,7 @@ async function main() {
   fs.writeFileSync('/tmp/src.tar.gz', res.body);
   fs.mkdirSync('/tmp/src', { recursive: true });
   run('tar', ['xzf', '/tmp/src.tar.gz', '-C', '/tmp/src']);
+  fs.symlinkSync('/app/node_modules', '/tmp/src/crawler/node_modules');
   run('/app/node_modules/.bin/tsc', ['-p', '/tmp/src/crawler/tsconfig.debug.json']);
   if (!fs.existsSync('/tmp/src/crawler/dist-crawler-debug/debug/worker-debug.js')) throw new Error('worker-debug.js not built');
   fs.cpSync('/tmp/src/crawler/dist-crawler-debug', '/app/dist-crawler-debug', { recursive: true });
